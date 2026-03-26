@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>钉钉文档转Markdown</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .help-text {
+            font-size: 12px;
+            color: #888;
+            margin-top: 6px;
+        }
+        .api-info {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .api-info h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .api-info code {
+            display: block;
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>钉钉文档转Markdown</h1>
+        <form action="/convert" method="post">
+            <div class="form-group">
+                <label for="docUrl">文档URL</label>
+                <input type="text" id="docUrl" name="docUrl" placeholder="https://xxx.dingtalk.com/xxx" required>
+                <p class="help-text">粘贴钉钉在线文档的完整URL</p>
+            </div>
+            <div class="form-group">
+                <label for="docId">文档ID (可选)</label>
+                <input type="text" id="docId" name="docId" placeholder="留空则从URL自动提取">
+            </div>
+            <button type="submit" class="btn">转换</button>
+        </form>
+
+        <div class="api-info">
+            <h3>API接口</h3>
+            <code>
+POST /api/convert<br>
+Content-Type: application/json<br><br>
+{<br>
+&nbsp;&nbsp;"docUrl": "https://...",<br>
+&nbsp;&nbsp;"docId": "可选"<br>
+}
+            </code>
+        </div>
+    </div>
+</body>
+</html>

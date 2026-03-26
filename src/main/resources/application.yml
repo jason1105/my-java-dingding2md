@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: dingding2md
+  thymeleaf:
+    cache: false
+
+dingtalk:
+  app-key: ${DINGTALK_APP_KEY:}
+  app-secret: ${DINGTALK_APP_SECRET:}
+  api:
+    base-url: https://oapi.dingtalk.com
+    timeout: 30000
+
+app:
+  mode: server
+  output:
+    path: ./output
+  image-handling: DOWNLOAD

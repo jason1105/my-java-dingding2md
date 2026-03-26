@@ -1,0 +1,5 @@
+app:
+  mode: cli
+  output:
+    path: ./output
+  image-handling: DOWNLOAD
